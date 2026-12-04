@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>انیمه‌هاب - دانشنامه انیمه</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f4f3fb;--sf:#ffffff;--ink:#1a1733;--mu:#645f82;--ln:#dcd9ee;--ac:#5b47e0;--ac2:#d6336c;--acink:#ffffff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1226;--sf:#181c3a;--ink:#eceaff;--mu:#9a97c4;--ln:#2a2f5a;--ac:#8b7bff;--ac2:#ff7aa8;--acink:#0f1226;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1226;--sf:#181c3a;--ink:#eceaff;--mu:#9a97c4;--ln:#2a2f5a;--ac:#8b7bff;--ac2:#ff7aa8;--acink:#0f1226;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.8 "Vazirmatn",Tahoma,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);padding:10px 14px}
+.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;gap:10px;align-items:center}
+.logo{font-weight:800;font-size:19px;white-space:nowrap}
+.logo b{color:var(--ac2)}
+#q{flex:1;min-width:0;padding:9px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--sf)}
+nav{display:flex;gap:6px;margin-top:8px}
+nav button{flex:1;padding:7px 4px;border:1px solid var(--ln);background:var(--sf);border-radius:10px;cursor:pointer;font-weight:600}
+nav button[aria-pressed="true"]{background:var(--ac);color:var(--acink);border-color:var(--ac)}
+main{max-width:980px;margin:0 auto;padding:16px 14px 60px}
+.note{font-size:12px;color:var(--mu);background:var(--sf);border:1px dashed var(--ln);border-radius:10px;padding:8px 12px;margin-bottom:16px}
+h2{font-size:17px;font-weight:800;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.po{aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;color:#fff;font:800 34px/1 "Vazirmatn",system-ui,sans-serif;letter-spacing:1px;overflow:hidden}
+.po img{width:100%;height:100%;object-fit:cover}
+.ci{padding:8px 10px 10px}
+.ci h3{margin:0;font-size:14px;line-height:1.5}
+.en{font-size:11px;color:var(--mu);direction:ltr;text-align:right;line-height:1.4}
+.sc{display:flex;gap:6px;margin-top:6px;font-size:11px;font-weight:600}
+.sc span{background:var(--bg);border-radius:6px;padding:0 6px}
+.hero{display:flex;gap:16px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;align-items:flex-start}
+.hero .po{width:130px;flex:none;border-radius:12px}
+.hero h2{margin:0 0 2px;font-size:20px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--ln);border-radius:20px;padding:0 10px;margin:2px 0 2px 4px}
+.btn{border:0;background:var(--ac);color:var(--acink);border-radius:10px;padding:8px 16px;font-weight:600;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{border:1px solid var(--ln);background:var(--sf);border-radius:20px;padding:3px 14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ac2);color:#fff;border-color:var(--ac2)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar select{padding:6px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+.rk{display:flex;gap:12px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin-bottom:8px;cursor:pointer}
+.rk .n{font-weight:800;font-size:18px;width:30px;color:var(--ac2);text-align:center}
+.rk .po{width:42px;aspect-ratio:2/3;font-size:12px;border-radius:6px;flex:none}
+.rk .t{flex:1;min-width:0}
+.rk .avg{font-weight:800;font-size:18px}
+.empty{text-align:center;color:var(--mu);padding:34px 10px;border:1px dashed var(--ln);border-radius:12px}
+#ov{position:fixed;inset:0;background:rgba(8,8,24,.6);display:none;z-index:20;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
+#ov.on{display:block}
+#dlg{max-width:720px;margin:0 auto;background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:16px}
+.dh{display:flex;gap:14px}
+.dh .po{width:120px;flex:none;border-radius:12px}
+.dh h2{margin:0;font-size:21px}
+.x{float:left;border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:2px 12px;cursor:pointer}
+dl{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;margin:14px 0}
+dt{color:var(--mu)}dd{margin:0}
+.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+.cm{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.cm b{font-size:13px}.cm small{color:var(--mu);margin-inline-start:8px}
+.cm p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+form input,form select,form textarea{width:100%;padding:8px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);margin-bottom:8px}
+.r2{display:flex;gap:8px}.r2>*{flex:1}
+@media (max-width:520px){.hero{flex-direction:column}.hero .po{width:100%;max-width:160px}.dh{flex-direction:column}.dh .po{width:110px}}
+a{color:var(--ac)}
+footer{max-width:980px;margin:0 auto;padding:0 14px 40px;color:var(--mu);font-size:12px;line-height:1.9}
+#gc{min-height:40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="logo">انیمه<b>هاب</b></div>
+  <input id="q" type="search" placeholder="جستجو: فارسی، English یا 日本語" aria-label="جستجو" autocomplete="off"></div>
+  <nav id="nav">
+    <button data-v="home" aria-pressed="true">خانه</button>
+    <button data-v="genre" aria-pressed="false">ژانرها</button>
+    <button data-v="rank" aria-pressed="false">رتبه‌بندی</button>
+  </nav>
+</div></header>
+<main id="m"></main>
+<footer>
+  <div id="upd"></div>
+  <div>اطلاعات از AniList، امتیاز MyAnimeList از طریق Jikan و امتیاز IMDb از فایل‌های غیرتجاری IMDb گرفته شده است. امتیازها ممکن است با مقدار زنده تفاوت داشته باشند و تطبیق IMDb خودکار است.</div>
+</footer>
+<div id="ov"><div id="dlg" role="dialog" aria-modal="true" aria-label="جزئیات انیمه"></div></div>
+<script src="config.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var nf=function(n){return n>0?Number(n).toLocaleString('fa-IR',{minimumFractionDigits:1,maximumFractionDigits:1}):'-'};
+var fi=function(n){return Number(n).toLocaleString('fa-IR')};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var norm=function(s){return String(s||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u0640]/g,'').replace(/[^\p{L}\p{N}]/gu,'')};
+var PG=60,D=[],META={},cur=null;
+var S={v:'home',q:'',g:'همه',by:'avg',dir:'desc',pick:null,n:PG};
+var avg=function(a){var x=[a.m,a.r].filter(function(v){return v>0});return x.length?x.reduce(function(t,v){return t+v},0)/x.length:0};
+
+function poster(a){
+  var h=(a.i*47)%360,ini=String(a.e||a.f).split(/[\s:;,.]+/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase();
+  var inner=a.c?'<img src="'+esc(a.c)+'" alt="" loading="lazy">':esc(ini);
+  return '<div class="po" style="background:linear-gradient(150deg,hsl('+h+' 55% 42%),hsl('+((h+70)%360)+' 60% 22%))">'+inner+'</div>';
+}
+function scores(a){return '<div class="sc"><span>MAL '+nf(a.m)+'</span><span>IMDb '+nf(a.r)+'</span></div>'}
+function card(a){
+  return '<article class="card" data-id="'+a.i+'" tabindex="0" role="button" aria-label="'+esc(a.f)+'">'+poster(a)+
+   '<div class="ci"><h3>'+esc(a.f)+'</h3><div class="en">'+esc(a.e)+'</div>'+scores(a)+'</div></article>';
+}
+function more(total){return S.n<total?'<div style="text-align:center;margin:16px 0"><button class="btn" id="more">نمایش بیشتر</button></div>':''}
+function grid(list){return '<div class="grid">'+list.slice(0,S.n).map(card).join('')+'</div>'+more(list.length)}
+function pool(){
+  var p=D.filter(function(a){return avg(a)>=8.2}).sort(function(a,b){return a.i-b.i});
+  return p.length>=6?p:D.slice().sort(function(a,b){return avg(b)-avg(a)}).slice(0,12);
+}
+function dayPicks(){var p=pool();if(p.length<3)return p;var d=Math.floor(Date.now()/864e5),s=(d*3)%p.length;return [p[s],p[(s+1)%p.length],p[(s+2)%p.length]]}
+function randomPick(){
+  var p=pool(),w=p.map(function(a){return Math.pow(avg(a),6)*Math.log(2+(a.p||0))}),t=w.reduce(function(x,y){return x+y},0),r=Math.random()*t;
+  for(var i=0;i<p.length;i++){r-=w[i];if(r<=0)return p[i]}return p[0];
+}
+function hero(a){
+  return '<div class="hero">'+poster(a)+'<div><h2>'+esc(a.f)+'</h2><div class="en">'+esc(a.e)+'</div><div style="margin:6px 0">'+(a.g||[]).map(function(x){return '<span class="tag">'+esc(x)+'</span>'}).join('')+'</div>'+scores(a)+
+   '<div style="margin-top:12px"><button class="btn" data-id="'+a.i+'">اطلاعات کامل</button> <button class="btn" id="again" style="background:var(--ac2);color:#fff">پیشنهاد تصادفی دیگر</button></div></div></div>';
+}
+function render(){
+  var m=$('#m'),h='',q=norm(S.q);
+  if(!D.length){m.innerHTML='<div class="empty">هنوز داده‌ای وارد نشده است. اگر مدیر سایت هستید، در بخش Actions مخزن GitHub برنامه «Update and deploy» را اجرا کنید.</div>';return}
+  if(q){
+    var r=D.filter(function(a){return a.k.indexOf(q)>-1});
+    h='<h2>نتیجه جستجو: '+fi(r.length)+' مورد</h2>'+(r.length?grid(r):'<div class="empty">انیمه‌ای پیدا نشد. نام را به فارسی، انگلیسی یا ژاپنی امتحان کنید.</div>');
+  }else if(S.v==='home'){
+    if(!S.pick)S.pick=dayPicks()[0];
+    h='<h2>پیشنهاد ویژه برای دیدن</h2>'+hero(S.pick)+'<h2>پیشنهادهای امروز</h2><div class="grid">'+dayPicks().map(card).join('')+'</div><h2>پرطرفدارترین‌ها</h2>'+grid(D);
+  }else if(S.v==='genre'){
+    var cnt={};D.forEach(function(a){(a.g||[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1})});
+    var gs=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]});
+    var list=S.g==='همه'?D:D.filter(function(a){return (a.g||[]).indexOf(S.g)>-1});
+    h='<div class="chips">'+['همه'].concat(gs).map(function(x){return '<button data-g="'+esc(x)+'" aria-pressed="'+(x===S.g)+'">'+esc(x)+'</button>'}).join('')+'</div>'+grid(list);
+  }else{
+    var f=function(a){return S.by==='avg'?avg(a):S.by==='m'?a.m||0:a.r||0};
+    var l=D.filter(function(a){return f(a)>0}).sort(function(a,b){return S.dir==='desc'?f(b)-f(a):f(a)-f(b)});
+    h='<div class="bar"><select id="by" aria-label="معیار امتیاز"><option value="avg"'+(S.by==='avg'?' selected':'')+'>میانگین امتیازها</option><option value="m"'+(S.by==='m'?' selected':'')+'>MyAnimeList</option><option value="im"'+(S.by==='r'?' selected':'')+'>IMDb</option></select><select id="dir" aria-label="ترتیب"><option value="desc"'+(S.dir==='desc'?' selected':'')+'>بیشترین به کمترین</option><option value="asc"'+(S.dir==='asc'?' selected':'')+'>کمترین به بیشترین</option></select></div>'+
+     l.slice(0,S.n).map(function(a,i){return '<div class="rk" data-id="'+a.i+'" tabindex="0" role="button"><div class="n">'+fi(i+1)+'</div>'+poster(a)+'<div class="t"><b>'+esc(a.f)+'</b><div class="en">'+esc(a.e)+'</div>'+scores(a)+'</div><div class="avg">'+nf(f(a))+'</div></div>'}).join('')+more(l.length);
+  }
+  m.innerHTML=h;
+  [].forEach.call(document.querySelectorAll('#nav button'),function(b){b.setAttribute('aria-pressed',String(!q&&b.dataset.v===S.v))});
+}
+
+function giscus(id){
+  var c=window.CONFIG&&window.CONFIG.giscus,box=$('#gc');if(!box)return;
+  if(!c||!c.repoId||!c.categoryId){box.innerHTML='<div class="empty">بخش نظرها هنوز فعال نشده است.</div>';return}
+  var s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;
+  var at={'data-repo':c.repo,'data-repo-id':c.repoId,'data-category':c.category,'data-category-id':c.categoryId,'data-mapping':'specific','data-term':'anime-'+id,'data-strict':'0','data-reactions-enabled':'1','data-emit-metadata':'0','data-input-position':'top','data-theme':'preferred_color_scheme','data-lang':'fa','crossorigin':'anonymous'};
+  Object.keys(at).forEach(function(k){s.setAttribute(k,at[k])});
+  box.appendChild(s);
+}
+function link(u,t){return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>'}
+function openD(id){
+  if(cur===String(id))return;cur=String(id);
+  var dlg=$('#dlg');dlg.innerHTML='<button class="x" id="cl">بستن</button><div class="empty">در حال بارگذاری...</div>';
+  $('#ov').classList.add('on');
+  fetch('data/a/'+id+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){
+    if(cur!==String(id))return;
+    var src=[link('https://anilist.co/anime/'+a.i,'AniList')];
+    if(a.ml)src.push(link('https://myanimelist.net/anime/'+a.ml,'MyAnimeList'));
+    if(a.im)src.push(link('https://www.imdb.com/title/'+a.im+'/','IMDb'));
+    dlg.innerHTML='<button class="x" id="cl">بستن</button><div class="dh">'+poster({i:a.i,e:a.e,f:a.f,c:a.c})+'<div><h2>'+esc(a.f)+'</h2><div class="en">'+esc(a.e)+'</div><div class="en" lang="ja">'+esc(a.j)+'</div>'+(a.alt&&a.alt.length?'<div class="en" style="margin-top:2px">'+esc(a.alt.join(' ، '))+'</div>':'')+'</div></div>'+
+     '<dl><dt>ژانر</dt><dd>'+(a.g||[]).map(function(x){return '<span class="tag">'+esc(x)+'</span>'}).join('')+'</dd><dt>تعداد قسمت</dt><dd>'+esc(a.ep)+'</dd><dt>زمان انتشار</dt><dd>'+esc(a.y)+'</dd><dt>استودیو</dt><dd><span class="ltr">'+esc(a.st||'-')+'</span></dd><dt>صداپیشگان</dt><dd>'+((a.v||[]).length?a.v.map(function(x){return '<div><span class="ltr">'+esc(x)+'</span></div>'}).join(''):'-')+'</dd><dt>امتیاز</dt><dd>MyAnimeList: <b>'+nf(a.m)+'</b> | IMDb: <b>'+nf(a.r)+'</b></dd><dt>منابع</dt><dd>'+src.join(' | ')+'</dd></dl>'+
+     '<h2 style="margin-top:0">خلاصه داستان (بدون اسپویل)</h2><p>'+esc(a.syn||'خلاصه فارسی این انیمه به‌زودی اضافه می‌شود.')+'</p><h2>نظرات</h2><div id="gc"></div>';
+    giscus(a.i);
+  }).catch(function(){if(cur===String(id))dlg.innerHTML='<button class="x" id="cl">بستن</button><div class="empty">اطلاعات این انیمه پیدا نشد.</div>'});
+}
+function closeD(){cur=null;$('#ov').classList.remove('on');$('#dlg').innerHTML=''}
+function route(){var m=location.hash.match(/^#a(\d+)$/);if(m)openD(m[1]);else closeD()}
+function go(h){history.pushState(null,'',h||(location.pathname+location.search));route()}
+window.addEventListener('popstate',route);window.addEventListener('hashchange',route);
+$('#ov').addEventListener('click',function(e){if(e.target===this)go('')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur)go('');if(e.key==='Enter'){var t=e.target.closest&&e.target.closest('.card[data-id],.rk[data-id]');if(t)go('#a'+t.dataset.id)}});
+document.addEventListener('click',function(e){
+  if(e.target.id==='cl'){go('');return}
+  var t=e.target.closest('[data-id]');if(t){go('#a'+t.dataset.id);return}
+  var g=e.target.closest('[data-g]');if(g){S.g=g.dataset.g;S.n=PG;render();return}
+  var n=e.target.closest('#nav button');if(n){S.v=n.dataset.v;S.q='';S.n=PG;$('#q').value='';render();return}
+  if(e.target.id==='again'){S.pick=randomPick();render();return}
+  if(e.target.id==='more'){S.n+=PG;render()}
+});
+document.addEventListener('change',function(e){
+  if(e.target.id==='by'){S.by=e.target.value==='im'?'r':e.target.value;S.n=PG;render()}
+  if(e.target.id==='dir'){S.dir=e.target.value;S.n=PG;render()}
+});
+$('#q').addEventListener('input',function(){S.q=this.value;S.n=PG;render()});
+
+$('#m').innerHTML='<div class="empty">در حال بارگذاری...</div>';
+Promise.all([fetch('data/index.json').then(function(r){return r.json()}),fetch('data/meta.json').then(function(r){return r.json()}).catch(function(){return {}})]).then(function(x){
+  D=x[0];META=x[1];
+  if(META.updated){var d=new Date(META.updated);if(!isNaN(d))$('#upd').textContent='آخرین به‌روزرسانی: '+d.toLocaleDateString('fa-IR')+' - '+fi(D.length)+' انیمه'}
+  render();route();
+}).catch(function(){$('#m').innerHTML='<div class="empty">بارگذاری داده‌ها ناموفق بود.</div>'});
+})();
+</script>
+</body>
+</html>
