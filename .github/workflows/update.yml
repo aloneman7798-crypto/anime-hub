@@ -14,12 +14,15 @@ on:
         default: '2000'
   push:
     branches: [main]
-    paths-ignore: ['data/**']
+    paths-ignore: ['data/**', 'dist/**']
+
 permissions:
   contents: read
+
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -28,28 +31,40 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Sync data
-        continue-on-error: true
         env:
-          MODE: ${{ github.event.inputs.mode || 'auto' }}
-          TOP: ${{ github.event.inputs.top || '2000' }}
-        run: node scripts/sync.js --mode "$MODE" --top "$TOP"
+          MODE: ${{ inputs.mode || 'auto' }}
+          TOP: ${{ inputs.top || '2000' }}
+        run: |
+          mkdir -p data
+          node scripts/sync.js --mode "$MODE" --top "$TOP"
+
       - name: Commit data
         run: |
           git config user.name "anime-hub-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet || git commit -m "Update data"
-          git push
+          git add -A data
+          git diff --cached --quiet || {
+            git commit -m "chore(data): update $(date -u +%F)"
+            git push
+          }
+
       - name: Build site
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/build.js
+
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+
   deploy:
     needs: update
     runs-on: ubuntu-latest
