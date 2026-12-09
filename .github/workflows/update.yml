@@ -1,7 +1,9 @@
 name: Update and deploy
+
 on:
   schedule:
     - cron: '17 3 * * *'
+
   workflow_dispatch:
     inputs:
       mode:
@@ -9,12 +11,14 @@ on:
         default: 'auto'
         type: choice
         options: [auto, full, daily]
+
       top:
         description: 'How many anime to import in full mode'
         default: '2000'
+
   push:
     branches: [main]
-    paths-ignore: ['data/**', 'dist/**']
+    paths-ignore: ['data/**']
 
 permissions:
   contents: read
@@ -27,8 +31,10 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+
     permissions:
       contents: write
+
     steps:
       - uses: actions/checkout@v4
 
@@ -37,26 +43,21 @@ jobs:
           node-version: 22
 
       - name: Sync data
+        continue-on-error: true
         env:
-          MODE: ${{ inputs.mode || 'auto' }}
-          TOP: ${{ inputs.top || '2000' }}
-        run: |
-          mkdir -p data
-          node scripts/sync.js --mode "$MODE" --top "$TOP"
+          MODE: ${{ github.event.inputs.mode || 'auto' }}
+          TOP: ${{ github.event.inputs.top || '2000' }}
+        run: node scripts/sync.js --mode "$MODE" --top "$TOP"
 
       - name: Commit data
         run: |
           git config user.name "anime-hub-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A data
-          git diff --cached --quiet || {
-            git commit -m "chore(data): update $(date -u +%F)"
-            git push
-          }
+          git add data
+          git diff --cached --quiet || git commit -m "Update data"
+          git push
 
       - name: Build site
-        env:
-          GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/build.js
 
       - uses: actions/configure-pages@v5
@@ -68,12 +69,15 @@ jobs:
   deploy:
     needs: update
     runs-on: ubuntu-latest
+
     permissions:
       pages: write
       id-token: write
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
